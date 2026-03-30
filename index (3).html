@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Prompts Excel + IA — El pack que transforma cómo trabajás con datos</title>
+<meta name="description" content="100 prompts listos para usar con ChatGPT y Excel. Ventas, finanzas, RRHH, marketing y operaciones. Descarga instantánea. Precio especial de lanzamiento.">
+
+<!-- Open Graph para redes sociales -->
+<meta property="og:title" content="100 Prompts Excel + IA — Pack completo para profesionales">
+<meta property="og:description" content="Copiás, completás los campos y pegás en ChatGPT. Tu asistente de análisis de datos listo en segundos.">
+<meta property="og:type" content="website">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:      #07080c;
+  --s1:      #0d0f16;
+  --s2:      #13161f;
+  --s3:      #191d28;
+  --s4:      #1f2334;
+  --acc:     #ffe566;   /* amarillo cálido — diferente al verde del dashboard */
+  --acc2:    #ff9f43;   /* naranja acento */
+  --acc-dim: rgba(255,229,102,0.1);
+  --acc-glo: rgba(255,229,102,0.2);
+  --white:   #f0f2f8;
+  --muted:   #5c6278;
+  --muted2:  #8a90a8;
+  --border:  rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.11);
+  --green:   #3dd68c;
+  --red:     #ff5c5c;
+  --blue:    #5b8dee;
+}
+
+/* ─── Reset & Base ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Archivo', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ─── Grain overlay ─────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 9998;
+  pointer-events: none;
+  opacity: .4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+}
+
+/* ─── Sticky nav ────────────────────────────────────────── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(7,8,12,.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 14px; letter-spacing: 2px;
+  color: var(--acc);
+}
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--acc); color: var(--bg);
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-size: 13px;
+  padding: 9px 22px; border-radius: 4px;
+  text-decoration: none; transition: opacity .2s;
+  border: none; cursor: pointer;
+}
+.nav-cta:hover { opacity: .88; }
+
+/* ─── Hero ──────────────────────────────────────────────── */
+.hero {
+  min-height: 96vh;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 0;
+  align-items: center;
+  padding: 0 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Diagonal accent shape */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -300px;
+  width: 900px; height: 900px;
+  background: conic-gradient(from 200deg, rgba(255,229,102,.04), rgba(255,159,67,.06), transparent 60%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Dot grid */
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,229,102,.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 80% 80% at 80% 50%, black 30%, transparent 100%);
+}
+
+.hero-left { padding: 80px 64px 80px 0; position: relative; z-index: 1; }
+
+/* Eyebrow */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--acc); border: 1px solid rgba(255,229,102,.28);
+  background: var(--acc-dim);
+  padding: 5px 14px; border-radius: 3px;
+  margin-bottom: 28px;
+  animation: up .6s ease both;
+}
+.ey-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--acc);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+/* Title */
+.hero-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(46px, 5.5vw, 78px);
+  line-height: .95;
+  letter-spacing: -.5px;
+  margin-bottom: 10px;
+  animation: up .6s .08s ease both;
+}
+.hero-title .acc { color: var(--acc); }
+.hero-title .italic {
+  font-family: 'Archivo', sans-serif;
+  font-style: italic; font-weight: 300;
+  font-size: .9em;
+}
+
+.hero-sub {
+  font-size: 17px; font-weight: 300;
+  color: var(--muted2);
+  max-width: 500px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+  animation: up .6s .16s ease both;
+}
+.hero-sub strong { color: var(--white); font-weight: 500; }
+
+/* Counter strip */
+.counters {
+  display: flex; gap: 32px; margin-bottom: 40px;
+  animation: up .6s .24s ease both;
+}
+.counter { border-left: 2px solid var(--acc); padding-left: 14px; }
+.counter-val {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 32px; color: var(--acc); line-height: 1;
+}
+.counter-lbl {
+  font-size: 11px; color: var(--muted2);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 3px;
+}
+
+/* CTA */
+.hero-cta-row {
+  display: flex; align-items: center; gap: 18px;
+  animation: up .6s .3s ease both;
+}
+.btn-main {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--acc); color: var(--bg);
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-size: 16px;
+  padding: 17px 36px; border-radius: 4px;
+  border: none; cursor: pointer; text-decoration: none;
+  transition: all .2s; position: relative; overflow: hidden;
+}
+.btn-main::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background .2s;
+}
+.btn-main:hover::after { background: rgba(255,255,255,.14); }
+.btn-main:active { transform: scale(.98); }
+.btn-arr { font-size: 20px; transition: transform .2s; }
+.btn-main:hover .btn-arr { transform: translateX(5px); }
+
+.price-aside {}
+.price-now {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 30px; color: var(--white); line-height: 1;
+}
+.price-was {
+  font-size: 13px; color: var(--red);
+  text-decoration: line-through; margin-top: 1px;
+}
+.price-note {
+  font-size: 11px; color: var(--muted2);
+  font-family: 'JetBrains Mono', monospace; margin-top: 2px;
+}
+
+.hero-trust {
+  margin-top: 16px; font-size: 12px; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+  animation: up .6s .36s ease both;
+}
+
+/* Hero right — interactive prompt preview */
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 60px 0;
+}
+
+.prompt-card {
+  background: var(--s2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: all .25s;
+  position: relative;
+  overflow: hidden;
+}
+.prompt-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--acc);
+  transform: scaleY(0);
+  transition: transform .25s;
+  border-radius: 0 2px 2px 0;
+}
+.prompt-card:hover::before,
+.prompt-card.active::before { transform: scaleY(1); }
+.prompt-card:hover,
+.prompt-card.active {
+  border-color: rgba(255,229,102,.22);
+  background: var(--s3);
+  transform: translateX(4px);
+}
+.pc-cat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--acc); letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 5px;
+}
+.pc-name { font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+.pc-preview { font-size: 12px; color: var(--muted2); line-height: 1.5; }
+.pc-badge {
+  position: absolute; top: 12px; right: 14px;
+  font-size: 10px; font-family: 'JetBrains Mono', monospace;
+  padding: 2px 8px; border-radius: 20px;
+}
+.badge-basic { background: rgba(61,214,140,.12); color: var(--green); }
+.badge-inter { background: rgba(255,159,67,.12); color: var(--acc2); }
+.badge-adv   { background: rgba(255,92,92,.12);  color: var(--red);  }
+
+@keyframes up { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── Trust bar ─────────────────────────────────────────── */
+.trust-bar {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 48px;
+  display: flex; align-items: center;
+  gap: 0; overflow: hidden;
+}
+.tb-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 32px; white-space: nowrap; flex-shrink: 0;
+}
+.tb-item + .tb-item {
+  border-left: 1px solid var(--border2);
+}
+.tb-icon { font-size: 16px; }
+.tb-text { font-size: 12px; color: var(--muted2); }
+.tb-text strong { color: var(--white); font-weight: 500; }
+
+/* ─── What you get ──────────────────────────────────────── */
+.section { padding: 96px 48px; max-width: 1200px; margin: 0 auto; }
+
+.label {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--acc); letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(36px, 4.5vw, 60px); line-height: .95;
+  margin-bottom: 14px;
+}
+.section-sub {
+  font-size: 16px; color: var(--muted2); max-width: 560px;
+  font-weight: 300; line-height: 1.7; margin-bottom: 56px;
+}
+
+/* Categories grid */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 56px;
+}
+.cat-card {
+  background: var(--s2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 24px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .25s;
+}
+.cat-card:hover {
+  border-color: rgba(255,229,102,.25);
+  background: var(--s3);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.4);
+}
+.cat-icon { font-size: 28px; margin-bottom: 10px; }
+.cat-name { font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+.cat-count {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--acc);
+}
+
+/* Prompt showcase */
+.showcase {
+  background: var(--s1);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.showcase-tabs {
+  display: flex; overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.showcase-tabs::-webkit-scrollbar { display: none; }
+.stab {
+  padding: 14px 24px; white-space: nowrap;
+  font-size: 12px; color: var(--muted2);
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer; transition: all .2s;
+  border-bottom: 2px solid transparent;
+  flex-shrink: 0;
+}
+.stab.on {
+  color: var(--acc);
+  border-bottom-color: var(--acc);
+  background: rgba(255,229,102,.05);
+}
+.stab:hover { color: var(--white); }
+
+.showcase-body { padding: 0; }
+.prompt-table { width: 100%; border-collapse: collapse; }
+.prompt-table th {
+  padding: 12px 20px; text-align: left;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  color: var(--muted); letter-spacing: .5px; text-transform: uppercase;
+  background: var(--s2); border-bottom: 1px solid var(--border);
+}
+.prompt-table td {
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+  font-size: 13px; vertical-align: top;
+}
+.prompt-table tr:last-child td { border: none; }
+.prompt-table tr:hover td { background: rgba(255,229,102,.02); }
+.pt-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--muted); width: 40px;
+}
+.pt-name { font-weight: 500; color: var(--white); margin-bottom: 3px; }
+.pt-preview { font-size: 12px; color: var(--muted2); line-height: 1.4; }
+.pt-nivel {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  padding: 3px 9px; border-radius: 20px; white-space: nowrap;
+}
+
+/* ─── Who is it for ─────────────────────────────────────── */
+.for-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.for-card {
+  background: var(--s2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px;
+  transition: all .25s;
+}
+.for-card:hover { border-color: rgba(255,229,102,.2); transform: translateY(-2px); }
+.for-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--acc-dim); border: 1px solid rgba(255,229,102,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 14px;
+}
+.for-role { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+.for-pain { font-size: 13px; color: var(--muted2); line-height: 1.55; margin-bottom: 12px; }
+.for-result {
+  font-size: 12px; color: var(--green);
+  display: flex; gap: 6px; align-items: flex-start;
+}
+
+/* ─── Before / After ────────────────────────────────────── */
+.ba-grid {
+  display: grid; grid-template-columns: 1fr 60px 1fr; gap: 0;
+  align-items: center;
+}
+.ba-side { border-radius: 12px; padding: 28px; }
+.ba-before { background: rgba(255,92,92,.05); border: 1px solid rgba(255,92,92,.12); }
+.ba-after  { background: rgba(61,214,140,.05); border: 1px solid rgba(61,214,140,.12); }
+.ba-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px;
+}
+.ba-before .ba-label { color: var(--red); }
+.ba-after  .ba-label { color: var(--green); }
+.ba-item {
+  display: flex; gap: 10px; margin-bottom: 10px;
+  font-size: 13px; color: var(--muted2); line-height: 1.5;
+}
+.ba-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+.ba-vs {
+  text-align: center;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 22px; color: var(--border2);
+}
+
+/* ─── How to use ────────────────────────────────────────── */
+.steps-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; position: relative;
+}
+.steps-grid::after {
+  content: '';
+  position: absolute;
+  top: 28px; left: calc(16.6% + 28px); right: calc(16.6% + 28px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--acc-dim), var(--acc-glo), var(--acc-dim), transparent);
+}
+.step-box {
+  background: var(--s2); border: 1px solid var(--border2);
+  border-radius: 12px; padding: 24px; text-align: center;
+}
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--s3); border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Archivo Black', sans-serif; font-size: 20px;
+  color: var(--acc); margin: 0 auto 16px;
+  position: relative; z-index: 1;
+  transition: all .3s;
+}
+.step-box:hover .step-num {
+  background: var(--acc-dim);
+  border-color: rgba(255,229,102,.35);
+  box-shadow: 0 0 24px var(--acc-glo);
+}
+.step-title { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+.step-desc { font-size: 12px; color: var(--muted2); line-height: 1.6; }
+
+/* ─── Testimonials ──────────────────────────────────────── */
+.reviews-wrap {
+  background: var(--s1);
+  padding: 96px 48px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.reviews-grid {
+  max-width: 1200px; margin: 56px auto 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+.review {
+  background: var(--s2); border: 1px solid var(--border2);
+  border-radius: 12px; padding: 24px;
+}
+.review-stars { color: var(--acc); font-size: 13px; letter-spacing: 2px; margin-bottom: 12px; }
+.review-text {
+  font-size: 14px; color: var(--muted2); line-height: 1.7;
+  font-style: italic; margin-bottom: 18px;
+}
+.review-text strong { color: var(--white); font-style: normal; font-weight: 500; }
+.reviewer { display: flex; align-items: center; gap: 10px; }
+.rev-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--acc-dim); border: 1px solid rgba(255,229,102,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Archivo Black', sans-serif; font-size: 13px; color: var(--acc);
+}
+.rev-name { font-size: 13px; font-weight: 500; color: var(--white); }
+.rev-role { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+/* ─── FAQ ───────────────────────────────────────────────── */
+.faq-list { max-width: 740px; }
+.faq-item { border-bottom: 1px solid var(--border2); }
+.faq-q {
+  width: 100%; text-align: left; background: none; border: none;
+  color: var(--white); font-family: 'Archivo', sans-serif;
+  font-size: 15px; font-weight: 500;
+  padding: 20px 0; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  transition: color .2s;
+}
+.faq-q:hover { color: var(--acc); }
+.faq-chev { font-size: 18px; color: var(--muted2); transition: transform .3s; flex-shrink: 0; }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s; }
+.faq-a.open { max-height: 240px; padding-bottom: 18px; }
+.faq-a p { font-size: 14px; color: var(--muted2); line-height: 1.7; }
+.faq-a p strong { color: var(--white); font-weight: 500; }
+.faq-chev.rot { transform: rotate(180deg); }
+
+/* ─── Final CTA ─────────────────────────────────────────── */
+.final-cta {
+  padding: 120px 48px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.final-cta::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 800px; height: 500px;
+  background: radial-gradient(ellipse, rgba(255,229,102,.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+.final-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(46px, 6vw, 80px); line-height: .95;
+  margin-bottom: 18px; position: relative;
+}
+.final-sub {
+  font-size: 16px; color: var(--muted2); max-width: 480px;
+  margin: 0 auto 40px; font-weight: 300; line-height: 1.7;
+}
+.final-box {
+  background: var(--s1); border: 1px solid rgba(255,229,102,.2);
+  border-radius: 16px; padding: 40px; max-width: 500px; margin: 0 auto;
+  position: relative;
+}
+.fb-title {
+  font-family: 'Archivo Black', sans-serif; font-size: 22px;
+  color: var(--white); margin-bottom: 20px;
+}
+.fb-includes { text-align: left; margin-bottom: 28px; }
+.fb-row {
+  display: flex; gap: 10px; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px;
+}
+.fb-row:last-child { border: none; }
+.fb-check { color: var(--green); font-size: 14px; flex-shrink: 0; }
+.fb-text { color: var(--muted2); }
+.fb-text strong { color: var(--white); font-weight: 500; }
+.fb-price-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.fb-price { font-family: 'Archivo Black', sans-serif; font-size: 44px; color: var(--acc); }
+.fb-price-detail { text-align: right; }
+.fb-was { font-size: 14px; color: var(--red); text-decoration: line-through; }
+.fb-saving {
+  font-size: 12px; font-family: 'JetBrains Mono', monospace;
+  color: var(--green); margin-top: 2px;
+}
+.btn-final {
+  width: 100%; padding: 18px; background: var(--acc); color: var(--bg);
+  font-family: 'Archivo', sans-serif; font-weight: 500; font-size: 17px;
+  border: none; border-radius: 6px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: all .2s; text-decoration: none;
+}
+.btn-final:hover { opacity: .88; transform: translateY(-1px); }
+.btn-final:active { transform: scale(.98); }
+.fb-guarantee {
+  margin-top: 14px; font-size: 12px; color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+/* ─── Footer ────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.foot-brand { font-family: 'Archivo Black', sans-serif; font-size: 13px; letter-spacing: 1px; color: var(--muted); }
+.foot-note { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+/* ─── Responsive ────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 0 24px; }
+  .hero-right { display: none; }
+  .hero-left { padding: 60px 0; }
+  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+  .for-grid, .reviews-grid { grid-template-columns: 1fr; }
+  .ba-grid { grid-template-columns: 1fr; }
+  .ba-vs { display: none; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .steps-grid::after { display: none; }
+  .section { padding: 60px 24px; }
+  .reviews-wrap { padding: 60px 24px; }
+  .final-cta { padding: 80px 24px; }
+  footer, .nav, .trust-bar { padding: 14px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">EXCEL · IA TOOLS</div>
+  <a href="#comprar" class="nav-cta">Obtener el pack → $19</a>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">
+      <span class="ey-dot"></span>
+      100 PROMPTS · 5 CATEGORÍAS · DESCARGA INSTANTÁNEA
+    </div>
+
+    <h1 class="hero-title">
+      EL PACK QUE<br>
+      <span class="acc">TRANSFORMA</span><br>
+      TU <span class="italic">Excel con IA</span>
+    </h1>
+
+    <p class="hero-sub">
+      <strong>100 prompts listos para copiar y pegar</strong> en ChatGPT.
+      Ventas, finanzas, RRHH, marketing y operaciones.
+      Sin saber programar. Sin perder tiempo.
+    </p>
+
+    <div class="counters">
+      <div class="counter">
+        <div class="counter-val">100</div>
+        <div class="counter-lbl">PROMPTS LISTOS</div>
+      </div>
+      <div class="counter">
+        <div class="counter-val">5</div>
+        <div class="counter-lbl">CATEGORÍAS</div>
+      </div>
+      <div class="counter">
+        <div class="counter-val">3</div>
+        <div class="counter-lbl">NIVELES</div>
+      </div>
+    </div>
+
+    <div class="hero-cta-row">
+      <a href="#comprar" class="btn-main">
+        Obtener ahora <span class="btn-arr">→</span>
+      </a>
+      <div class="price-aside">
+        <div class="price-now">$19 USD</div>
+        <div class="price-was">Antes $39</div>
+        <div class="price-note">PRECIO DE LANZAMIENTO</div>
+      </div>
+    </div>
+    <div class="hero-trust">⚡ Descarga instantánea · Excel + PDF · Funciona con ChatGPT, Copilot y Gemini</div>
+  </div>
+
+  <div class="hero-right" id="promptPreview">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="tb-item"><span class="tb-icon">⚡</span><span class="tb-text"><strong>Descarga inmediata</strong> · al instante</span></div>
+  <div class="tb-item"><span class="tb-icon">🔒</span><span class="tb-text"><strong>Pago único</strong> · sin suscripción</span></div>
+  <div class="tb-item"><span class="tb-icon">🔄</span><span class="tb-text"><strong>Actualizaciones</strong> · de por vida</span></div>
+  <div class="tb-item"><span class="tb-icon">🤖</span><span class="tb-text"><strong>Compatible</strong> · ChatGPT · Copilot · Gemini</span></div>
+  <div class="tb-item"><span class="tb-icon">🌎</span><span class="tb-text"><strong>100% en español</strong> · para LATAM</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     QUÉ INCLUYE
+═══════════════════════════════════════════════════════════ -->
+<div class="section" style="border-bottom: 1px solid var(--border)">
+  <div class="label">QUÉ INCLUYE</div>
+  <h2 class="section-title">100 PROMPTS.<br>5 ÁREAS DE NEGOCIO.</h2>
+  <p class="section-sub">Cada prompt está listo para usar: solo completás los campos en [CORCHETES] con tus datos y pegás en la IA.</p>
+
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-icon">🔥</div>
+      <div class="cat-name">Ventas</div>
+      <div class="cat-count">20 prompts</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">💰</div>
+      <div class="cat-name">Finanzas</div>
+      <div class="cat-count">20 prompts</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">👥</div>
+      <div class="cat-name">RRHH</div>
+      <div class="cat-count">20 prompts</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">📣</div>
+      <div class="cat-name">Marketing</div>
+      <div class="cat-count">20 prompts</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">⚙️</div>
+      <div class="cat-name">Operaciones</div>
+      <div class="cat-count">20 prompts</div>
+    </div>
+  </div>
+
+  <!-- Showcase table -->
+  <div class="showcase">
+    <div class="showcase-tabs" id="tabs">
+      <div class="stab on" onclick="switchTab(this,'ventas')">🔥 Ventas</div>
+      <div class="stab" onclick="switchTab(this,'finanzas')">💰 Finanzas</div>
+      <div class="stab" onclick="switchTab(this,'rrhh')">👥 RRHH</div>
+      <div class="stab" onclick="switchTab(this,'marketing')">📣 Marketing</div>
+      <div class="stab" onclick="switchTab(this,'ops')">⚙️ Operaciones</div>
+    </div>
+    <div class="showcase-body">
+      <table class="prompt-table" id="promptTable"></table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PARA QUIÉN ES
+═══════════════════════════════════════════════════════════ -->
+<div class="section" style="border-bottom: 1px solid var(--border)">
+  <div class="label">PARA QUIÉN ES</div>
+  <h2 class="section-title">¿ES PARA VOS?</h2>
+  <p class="section-sub">Si usás Excel para tomar decisiones de negocio, este pack es exactamente lo que necesitás.</p>
+
+  <div class="for-grid">
+    <div class="for-card">
+      <div class="for-avatar">📊</div>
+      <div class="for-role">Analistas y gerentes</div>
+      <div class="for-pain">Pasás horas preparando reportes que alguien va a leer en 2 minutos. Los datos están, pero convertirlos en conclusiones claras te lleva demasiado tiempo.</div>
+      <div class="for-result">✅ Con estos prompts le pedís a la IA que interprete los números y te dé las conclusiones directamente.</div>
+    </div>
+    <div class="for-card">
+      <div class="for-avatar">🏪</div>
+      <div class="for-role">Dueños de PYME y e-commerce</div>
+      <div class="for-pain">Tenés los datos en planillas pero no tenés tiempo ni recursos para contratar un analista. Tomás decisiones basadas en intuición más que en datos.</div>
+      <div class="for-result">✅ Cada prompt te da un análisis completo en segundos, como tener un analista disponible 24/7.</div>
+    </div>
+    <div class="for-card">
+      <div class="for-avatar">💼</div>
+      <div class="for-role">Freelancers y consultores</div>
+      <div class="for-pain">Tus clientes esperan análisis rápidos y profesionales. Pero armar cada informe desde cero consume horas que podrías cobrar haciendo otra cosa.</div>
+      <div class="for-result">✅ Entregás análisis de calidad en una fracción del tiempo. Más clientes, mismo esfuerzo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     ANTES / DESPUÉS
+═══════════════════════════════════════════════════════════ -->
+<div class="section" style="border-bottom: 1px solid var(--border)">
+  <div class="label">EL CAMBIO</div>
+  <h2 class="section-title">ANTES Y DESPUÉS</h2>
+
+  <div class="ba-grid">
+    <div class="ba-side ba-before">
+      <div class="ba-label">Sin el pack</div>
+      <div class="ba-item"><span class="ba-icon">❌</span>Pasás 20 minutos pensando cómo formular la pregunta a la IA</div>
+      <div class="ba-item"><span class="ba-icon">❌</span>La IA te da respuestas genéricas que no aplican a tu negocio</div>
+      <div class="ba-item"><span class="ba-icon">❌</span>Copiás los datos a mano y tenés que explicar el contexto cada vez</div>
+      <div class="ba-item"><span class="ba-icon">❌</span>Perdés tiempo buscando qué preguntarle a ChatGPT para cada situación</div>
+      <div class="ba-item"><span class="ba-icon">❌</span>Los análisis quedan incompletos o te falta incluir el dato clave</div>
+    </div>
+    <div class="ba-vs">VS</div>
+    <div class="ba-side ba-after">
+      <div class="ba-label">Con el pack</div>
+      <div class="ba-item"><span class="ba-icon">✅</span>Encontrás el prompt exacto en segundos con el índice por categoría</div>
+      <div class="ba-item"><span class="ba-icon">✅</span>Los prompts están diseñados para análisis de negocio concreto y útil</div>
+      <div class="ba-item"><span class="ba-icon">✅</span>Solo completás los [CAMPOS] con tus números reales y pegás</div>
+      <div class="ba-item"><span class="ba-icon">✅</span>Cada prompt incluye el TIP para potenciar el resultado</div>
+      <div class="ba-item"><span class="ba-icon">✅</span>Análisis completo con los 3 puntos más importantes del período</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CÓMO USAR
+═══════════════════════════════════════════════════════════ -->
+<div class="section" style="border-bottom: 1px solid var(--border)">
+  <div class="label">CÓMO FUNCIONA</div>
+  <h2 class="section-title">3 PASOS Y LISTO</h2>
+
+  <div class="steps-grid">
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div class="step-title">Abrís el Excel y encontrás el prompt</div>
+      <div class="step-desc">5 pestañas organizadas por área. Encontrás el prompt que necesitás en segundos con el nombre y la descripción de cada uno.</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div class="step-title">Completás los campos y copiás</div>
+      <div class="step-desc">Reemplazás los [CAMPOS EN CORCHETES] con tus datos reales. Fecha, montos, nombres, lo que el prompt necesite.</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">3</div>
+      <div class="step-title">Pegás en la IA y obtenés el análisis</div>
+      <div class="step-desc">ChatGPT, Copilot, Gemini o cualquier IA. En segundos tenés el análisis completo listo para usar o compartir.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════════════════ -->
+<div class="reviews-wrap">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="label" style="text-align:center">LO QUE DICEN</div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:0">RESULTADOS REALES</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Antes le daba 10 vueltas a cómo pedirle algo a ChatGPT con mis datos de ventas. Ahora abro el Excel, copio el prompt de análisis mensual, <strong>lo completo en 30 segundos y ya tengo el reporte</strong>. Increíble."</div>
+      <div class="reviewer">
+        <div class="rev-avatar">SR</div>
+        <div>
+          <div class="rev-name">Santiago R.</div>
+          <div class="rev-role">Gerente de ventas · Mendoza</div>
+        </div>
+      </div>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Uso el prompt de análisis de flujo de caja cada fin de mes. <strong>Lo que antes me llevaba media hora de Excel y cálculos</strong>, ahora ChatGPT me lo interpreta en 10 segundos y me dice qué hacer."</div>
+      <div class="reviewer">
+        <div class="rev-avatar">VP</div>
+        <div>
+          <div class="rev-name">Valeria P.</div>
+          <div class="rev-role">Contadora · CABA</div>
+        </div>
+      </div>
+    </div>
+    <div class="review">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Soy community manager y los prompts de marketing son una joya. <strong>El de generar ideas de contenido para el mes</strong> me ahorra literalmente 2 horas de brainstorming. Vale 10 veces el precio."</div>
+      <div class="reviewer">
+        <div class="rev-avatar">MF</div>
+        <div>
+          <div class="rev-name">Martina F.</div>
+          <div class="rev-role">Community Manager · Córdoba</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════════════════════ -->
+<div class="section" style="border-bottom: 1px solid var(--border)">
+  <div class="label">PREGUNTAS</div>
+  <h2 class="section-title">FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">
+        ¿Necesito una cuenta paga de ChatGPT?
+        <span class="faq-chev">▾</span>
+      </button>
+      <div class="faq-a">
+        <p>No. La versión gratuita de ChatGPT funciona perfectamente con todos los prompts del pack. También es compatible con <strong>Microsoft Copilot</strong> (incluido en Office 365), <strong>Google Gemini</strong> y cualquier otra IA de texto que uses.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">
+        ¿Funciona con Google Sheets o solo con Excel?
+        <span class="faq-chev">▾</span>
+      </button>
+      <div class="faq-a">
+        <p>Los prompts en sí son texto puro — funcionan con cualquier fuente de datos. <strong>El archivo de referencia es .xlsx</strong>, pero podés abrirlo en Google Sheets sin problema. Y los prompts los usás copiando y pegando en cualquier IA, sin importar de dónde vienen tus datos.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">
+        ¿Los prompts son en español?
+        <span class="faq-chev">▾</span>
+      </button>
+      <div class="faq-a">
+        <p>Sí, todos los 100 prompts están en <strong>español latino</strong>, pensados para el contexto de negocios de Argentina y LATAM. Los ejemplos usan pesos y dólares, y las referencias son al mercado local.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">
+        ¿Qué pasa si un prompt no funciona bien con mis datos?
+        <span class="faq-chev">▾</span>
+      </button>
+      <div class="faq-a">
+        <p>Cada prompt tiene un <strong>TIP de uso</strong> que explica cómo adaptarlo a diferentes situaciones. Si aun así tenés problemas, respondé el email de compra y te ayudo a personalizar el prompt para tu caso específico. Y si no quedás conforme, <strong>garantía de 7 días con devolución completa</strong>.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">
+        ¿Puedo usarlo en mi empresa o solo para uso personal?
+        <span class="faq-chev">▾</span>
+      </button>
+      <div class="faq-a">
+        <p>La licencia es para <strong>uso personal y profesional ilimitado</strong> — podés usarlo en todos tus proyectos, con todos tus clientes y en tu empresa. Lo que no podés hacer es revenderlo o distribuirlo tal cual.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     FINAL CTA
+═══════════════════════════════════════════════════════════ -->
+<div class="final-cta" id="comprar">
+  <div class="label" style="justify-content:center;display:flex">PRECIO DE LANZAMIENTO</div>
+  <h2 class="final-title">EMPEZÁ HOY.<br><span style="color:var(--acc)">$19 USD.</span></h2>
+  <p class="final-sub">Un solo pago. Descarga instantánea. Los 100 prompts listos para usar hoy mismo.</p>
+
+  <div class="final-box">
+    <div class="fb-title">Pack 100 Prompts Excel + IA</div>
+    <div class="fb-includes">
+      <div class="fb-row"><span class="fb-check">✅</span><span class="fb-text"><strong>100 prompts</strong> listos para copiar y pegar</span></div>
+      <div class="fb-row"><span class="fb-check">✅</span><span class="fb-text"><strong>5 categorías</strong>: Ventas, Finanzas, RRHH, Marketing, Ops</span></div>
+      <div class="fb-row"><span class="fb-check">✅</span><span class="fb-text"><strong>3 niveles</strong>: Básico, Intermedio, Avanzado</span></div>
+      <div class="fb-row"><span class="fb-check">✅</span><span class="fb-text"><strong>TIP de uso</strong> en cada prompt</span></div>
+      <div class="fb-row"><span class="fb-check">✅</span><span class="fb-text"><strong>Actualizaciones</strong> de por vida incluidas</span></div>
+      <div class="fb-row"><span class="fb-check">✅</span><span class="fb-text">Compatible con <strong>ChatGPT, Copilot y Gemini</strong></span></div>
+    </div>
+    <div class="fb-price-row">
+      <div class="fb-price">$19</div>
+      <div class="fb-price-detail">
+        <div class="fb-was">Precio regular: $39</div>
+        <div class="fb-saving">✓ Ahorrás $20 — 51% off</div>
+      </div>
+    </div>
+    <!-- REEMPLAZÁ href CON TU LINK DE HOTMART -->
+    <a href="https://pay.hotmart.com/REEMPLAZA-CON-TU-LINK" class="btn-final" id="buyBtn">
+      Obtener el pack ahora →
+    </a>
+    <div class="fb-guarantee">🔒 Garantía de 7 días · Devolución sin preguntas</div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-brand">EXCEL · IA TOOLS</div>
+  <div class="foot-note">© 2026 · Producto digital · Descarga instantánea</div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════ -->
+<script>
+// ── Sample prompts for showcase table ───────────────────
+const prompts = {
+  ventas: [
+    ["01", "Análisis de ventas mensual", "Analizá estos datos de ventas del mes de [MES]: [PEGÁ TUS DATOS]. Dame: 1) total de ingresos, 2) producto más vendido, 3) canal con mayor conversión, 4) recomendación.", "Básico"],
+    ["02", "Pronóstico del próximo mes", "Basándote en estos datos de los últimos 6 meses: [DATOS]. Hacé un pronóstico realista para el mes siguiente considerando tendencia y estacionalidad.", "Intermedio"],
+    ["03", "Análisis de embudo de conversión", "Mi embudo: [N1] visitas → [N2] interesados → [N3] carrito → [N4] compra. Calculá las tasas de cada etapa e identificá el mayor cuello de botella.", "Avanzado"],
+    ["04", "Informe ejecutivo listo para presentar", "Con estos datos: Ventas $[V], unidades [U], ticket $[T], canal top [C]. Redactá un informe ejecutivo de media página listo para dirección.", "Intermedio"],
+    ["05", "Calcular comisiones del equipo", "Mi equipo vendió: [V1]: $[M1], [V2]: $[M2], [V3]: $[M3]. Comisión: [X]% + bonus $[B] si superan $[META]. Calculá la liquidación de cada uno.", "Básico"],
+  ],
+  finanzas: [
+    ["01", "Analizar flujo de caja mensual", "Mis ingresos del mes: $[I] y mis egresos: [LISTA]. Calculá el flujo neto, el % de cada categoría e identificá el gasto más evitable.", "Básico"],
+    ["02", "ROI de campaña de marketing", "Invertí $[INV] en publicidad. Ventas atribuidas: $[VEN] con margen [M]%. Calculá el ROI, el ROAS y decime si fue exitosa para mi tipo de negocio.", "Básico"],
+    ["03", "Proyección financiera para inversor", "Mi negocio facturó $[F] este año, crecimiento [G]% y margen neto [M]%. Proyectá a 3 años con supuestos razonables para el sector [RUBRO].", "Avanzado"],
+    ["04", "Calcular punto de equilibrio", "Costos fijos: $[CF]. Precio de venta promedio: $[PV]. Costo variable por unidad: $[CV]. Calculá el punto de equilibrio en unidades y en pesos.", "Intermedio"],
+    ["05", "Análisis de deudas y créditos", "Deudas: [D1]: $[M1] al [T1]% anual, [D2]: $[M2] al [T2]% anual. Dame el costo total de cada una y el orden en que conviene pagarlas.", "Básico"],
+  ],
+  rrhh: [
+    ["01", "Redactar descripción de puesto", "Necesito contratar un/a [PUESTO] para empresa de [RUBRO] con [N] empleados. Tareas: [LISTA]. Redactá una descripción atractiva y profesional para LinkedIn.", "Básico"],
+    ["02", "Evaluar desempeño con datos", "El empleado [ROL] cumplió [X]% de objetivos. Fortalezas: [LISTA]. Áreas de mejora: [LISTA]. Redactá una evaluación objetiva y constructiva.", "Intermedio"],
+    ["03", "Analizar rotación del personal", "En 12 meses tuve [N] bajas sobre [TOTAL] empleados. Motivos: [LISTA]. Calculá la tasa, comparala con el mercado y dame 3 acciones para reducirla.", "Intermedio"],
+    ["04", "Calcular costo total de un empleado", "Salario bruto: $[S]. Tasa de cargas sociales: [X]%. Calculá el costo total mensual para la empresa incluyendo todos los conceptos.", "Básico"],
+    ["05", "Crear sistema de objetivos OKR", "Área: [ÁREA]. Objetivo estratégico: [OBJETIVO]. Equipo de [N] personas. Creá 3 OKRs trimestrales con Key Results medibles y sistema de seguimiento.", "Avanzado"],
+  ],
+  marketing: [
+    ["01", "Generar ideas de contenido para el mes", "Negocio de [RUBRO] para [PÚBLICO]. Dame 20 ideas de contenido para [MES]: 5 educativos, 5 entretenimiento, 5 producto, 5 comunidad.", "Básico"],
+    ["02", "Copy para anuncio Meta Ads", "Producto: [DESC]. Público: [PÚB]. Beneficio principal: [BEN]. Precio: $[P]. Escribí 3 versiones de copy: emocional, racional y urgente. Máx 125 chars.", "Básico"],
+    ["03", "Estrategia de lanzamiento de producto", "Lanzo [PRODUCTO] en [N] semanas. Precio: $[P]. Presupuesto: $[B]. Plataformas: [LISTA]. Plan de lanzamiento de 4 semanas con acciones por canal.", "Avanzado"],
+    ["04", "Analizar métricas de campaña", "Campaña: [IMP] impresiones, [CL] clicks, [CONV] conversiones, inversión $[G]. Calculá CTR, tasa de conversión, CPC y CPA. ¿Son buenos para [RUBRO]?", "Intermedio"],
+    ["05", "Secuencia de emails post-compra", "Cliente compró [PRODUCTO] a $[P]. Escribí 4 emails: confirmación (día 0), tips (día 3), testimonial + upsell (día 7), solicitud de reseña (día 14).", "Avanzado"],
+  ],
+  ops: [
+    ["01", "Calcular nivel óptimo de stock", "Vendo [N] unidades de [PROD] por mes ±[VAR]%. Reposición del proveedor: [DIAS] días. Calculá stock de seguridad, punto de reorden y stock máximo.", "Intermedio"],
+    ["02", "Análisis de proveedores", "Prov A: precio $[PA], calidad [A], entrega [DA] días. Prov B: precio $[PB], calidad [B], entrega [DB] días. ¿Cuál conviene y por qué?", "Intermedio"],
+    ["03", "Redactar procedimiento operativo (SOP)", "Proceso: [NOMBRE]. Objetivo: [QUÉ LOGRA]. Responsable: [ROL]. Pasos: [LISTA]. Redactá un SOP completo con pasos detallados y verificación.", "Básico"],
+    ["04", "Optimizar proceso con cuellos de botella", "Proceso [NOMBRE], pasos con tiempos: [LISTA]. Volumen: [N] unidades/día. Identificá el cuello de botella y dame 3 opciones para mejorarlo.", "Avanzado"],
+    ["05", "Calcular costo operativo por unidad", "Para producir [PROD]: materia prima $[MP], mano de obra $[MO], energía $[E], alquiler $[ALQ], otros $[OT]. Calculá el costo por unidad y margen al precio $[P].", "Intermedio"],
+  ],
+};
+
+const colors = { Básico: 'badge-basic', Intermedio: 'badge-inter', Avanzado: 'badge-adv' };
+let current = 'ventas';
+
+function switchTab(btn, key) {
+  document.querySelectorAll('.stab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  current = key;
+  renderTable(key);
+}
+
+function renderTable(key) {
+  const data = prompts[key];
+  const table = document.getElementById('promptTable');
+  table.innerHTML = `
+    <thead><tr>
+      <th style="width:40px">#</th>
+      <th>NOMBRE DEL PROMPT</th>
+      <th>PREVIEW</th>
+      <th style="width:100px">NIVEL</th>
+    </tr></thead>
+    <tbody>
+      ${data.map(([num, name, prev, nivel]) => `
+        <tr>
+          <td class="pt-num">${num}</td>
+          <td><div class="pt-name">${name}</div></td>
+          <td><div class="pt-preview">${prev.substring(0, 90)}…</div></td>
+          <td><span class="pt-nivel ${colors[nivel]}">${nivel}</span></td>
+        </tr>
+      `).join('')}
+      <tr>
+        <td colspan="4" style="text-align:center;padding:16px;font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace">
+          + 15 prompts más en esta categoría · 100 en total
+        </td>
+      </tr>
+    </tbody>
+  `;
+}
+
+renderTable('ventas');
+
+// ── Hero right prompt cards ──────────────────────────────
+const heroCards = [
+  { cat:"🔥 VENTAS", name:"Análisis mensual automático", preview:"Analizá mis ventas de [MES] y dame los 3 puntos más importantes...", badge:"Básico", cls:"badge-basic" },
+  { cat:"💰 FINANZAS", name:"Flujo de caja proyectado", preview:"Con ingresos de $[I] y egresos: [LISTA], calculá el flujo neto...", badge:"Intermedio", cls:"badge-inter" },
+  { cat:"📣 MARKETING", name:"Ideas de contenido para el mes", preview:"Dame 20 ideas de contenido para [RUBRO] en [MES]: 5 educativos...", badge:"Básico", cls:"badge-basic" },
+  { cat:"👥 RRHH", name:"Evaluación de desempeño", preview:"El empleado [ROL] cumplió [X]% de objetivos. Redactá la evaluación...", badge:"Intermedio", cls:"badge-inter" },
+  { cat:"⚙️ OPERACIONES", name:"Cuello de botella del proceso", preview:"Mi proceso tiene estos pasos: [LISTA]. Identificá el cuello de botella...", badge:"Avanzado", cls:"badge-adv" },
+];
+
+const prev = document.getElementById('promptPreview');
+prev.innerHTML = heroCards.map((c, i) => `
+  <div class="prompt-card ${i===0?'active':''}" style="animation:up .6s ${.1+i*.08}s ease both">
+    <div class="pc-cat">${c.cat}</div>
+    <div class="pc-name">${c.name}</div>
+    <div class="pc-preview">${c.preview}</div>
+    <span class="pc-badge ${c.cls}">${c.badge}</span>
+  </div>
+`).join('');
+
+// Auto-cycle active card
+let activeIdx = 0;
+setInterval(() => {
+  const cards = document.querySelectorAll('.prompt-card');
+  cards[activeIdx].classList.remove('active');
+  activeIdx = (activeIdx + 1) % cards.length;
+  cards[activeIdx].classList.add('active');
+}, 2400);
+
+// ── FAQ ──────────────────────────────────────────────────
+function faq(btn) {
+  const ans = btn.nextElementSibling;
+  const chev = btn.querySelector('.faq-chev');
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-chev.rot').forEach(c => c.classList.remove('rot'));
+  if (!isOpen) { ans.classList.add('open'); chev.classList.add('rot'); }
+}
+</script>
+</body>
+</html>
